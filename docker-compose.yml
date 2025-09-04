@@ -1,0 +1,45 @@
+networks:
+  nodejs_network:
+    name: nodejs_network
+    driver: bridge
+
+services:
+  # NodeJS App Sevice
+  nodejs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      tags:
+        - "mynodeapp:1.0"
+    container_name: mynodeapp
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "4000:3000"
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - nodejs_network
+    restart: always
+    depends_on:
+      - postgres
+  # Postgres Database Service
+  postgres:
+    image: postgres:17
+    container_name: mypostgres
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=mydatabase
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    networks:
+      - nodejs_network
+    ports:
+      - "5432:5432"
+    restart: always
+
+volumes:
+  pgdata:

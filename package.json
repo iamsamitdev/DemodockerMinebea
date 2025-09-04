@@ -1,0 +1,14 @@
+{
+  "name": "demo-dockerfile",
+  "version": "1.0.0",
+  "description": "Demo Node.js HTTP server",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "nodemon index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "nodemon": "^2.0.13"
+  }
+}
